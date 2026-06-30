@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RK Super Shoppy - A Unit of RK Enterprises</title>
+  <link rel="icon" type="image/png" href="assets/rk-logo.png" />
+  <link rel="stylesheet" href="nk-styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" />
+</head>
+<body>
+<nav id="nk-nav">
+  <div id="nk-nav-inner">
+    <div id="nk-logo">
+      <img class="brand-mark" src="assets/rk-logo.png" alt="RK Super Shoppy logo" />
+      <div class="logo-text">
+        <span class="logo-main">RK Super Shoppy</span>
+        <span class="logo-sub">A Unit of RK Enterprises</span>
+      </div>
+    </div>
+
+    <div id="nk-location">
+      <i class="fa-solid fa-location-dot"></i>
+      <div>
+        <span class="loc-label">Deliver to</span>
+        <span class="loc-val">Home | 1.2 km away</span>
+      </div>
+    </div>
+
+    <div id="nk-search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="nk-search-input" placeholder="Search RK products, Prestige cookers, groceries..." oninput="handleSearch(this.value)" />
+      <span id="nk-search-clear" onclick="clearSearch()" style="display:none">&times;</span>
+    </div>
+
+    <div id="nk-icons">
+      <a href="#" id="nk-user-btn" onclick="showUtility('Account')">
+        <i class="fa-regular fa-user"></i>
+        <span>Account</span>
+      </a>
+      <a href="admin.html" id="nk-admin-link">
+        <i class="fa-solid fa-user-shield"></i>
+        <span>Admin</span>
+      </a>
+      <button id="nk-cart-btn" onclick="toggleCart()">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span>Cart</span>
+        <span id="nk-cart-count" class="cart-badge" style="display:none">0</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="nk-mobile-search">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input type="text" placeholder="Search products..." oninput="handleSearch(this.value)" />
+  </div>
+</nav>
+
+<div class="commerce-strip">
+  <span><i class="fa-solid fa-bolt"></i> Same-day local delivery</span>
+  <span><i class="fa-solid fa-shield-halved"></i> Genuine products</span>
+  <span><i class="fa-solid fa-percent"></i> Use RK20 above Rs.499</span>
+</div>
+
+<section id="nk-hero">
+  <div id="nk-banner-track">
+    <div class="nk-banner brand-banner">
+      <div class="banner-content">
+        <span class="banner-tag">RK ENTERPRISES</span>
+        <h2>Super Shoppy<br>For Every Home</h2>
+        <p>Daily essentials, Prestige kitchenware & trusted brands</p>
+        <div class="banner-metrics">
+          <span><strong>30+</strong> essentials</span>
+          <span><strong>7-day</strong> returns</span>
+          <span><strong>Secure</strong> checkout</span>
+        </div>
+        <button class="banner-cta" onclick="filterByCategory('prestige')">Shop Prestige &gt;</button>
+      </div>
+      <img class="banner-brand-mark" src="assets/rk-logo.png" alt="" />
+    </div>
+    <div class="nk-banner" style="background: linear-gradient(135deg, #f97316 0%, #c2410c 100%);">
+      <div class="banner-content">
+        <span class="banner-tag">LIMITED OFFER</span>
+        <h2>Electronics<br>Up to 40% Off</h2>
+        <p>Phones, earbuds & home appliances</p>
+        <button class="banner-cta" onclick="filterByCategory('electronics')">Shop Electronics &gt;</button>
+      </div>
+      <div class="banner-emoji"><i class="fa-solid fa-mobile-screen-button"></i></div>
+    </div>
+    <div class="nk-banner" style="background: linear-gradient(135deg, #ffb703 0%, #f97316 100%);">
+      <div class="banner-content">
+        <span class="banner-tag">DAILY NEEDS</span>
+        <h2>Groceries &<br>Staples Delivered</h2>
+        <p>Best prices on daily essentials</p>
+        <button class="banner-cta" onclick="filterByCategory('staples')">Shop Now &gt;</button>
+      </div>
+      <div class="banner-emoji"><i class="fa-solid fa-basket-shopping"></i></div>
+    </div>
+  </div>
+  <div id="nk-banner-dots">
+    <span class="dot active" onclick="goToSlide(0)"></span>
+    <span class="dot" onclick="goToSlide(1)"></span>
+    <span class="dot" onclick="goToSlide(2)"></span>
+  </div>
+  <button class="banner-arrow left" onclick="prevSlide()">&#10094;</button>
+  <button class="banner-arrow right" onclick="nextSlide()">&#10095;</button>
+</section>
+
+<section class="quick-assurance">
+  <div><i class="fa-solid fa-truck-fast"></i><span>Fast Delivery</span><small>Doorstep service</small></div>
+  <div><i class="fa-solid fa-award"></i><span>Curated Brands</span><small>Prestige & daily needs</small></div>
+  <div><i class="fa-solid fa-wallet"></i><span>Smart Savings</span><small>Deals and coupons</small></div>
+  <div><i class="fa-solid fa-headset"></i><span>Local Support</span><small>RK Enterprises</small></div>
+</section>
+
+<section id="nk-scroll-feature">
+  <div class="scroll-reveal-header">
+    <span class="banner-tag" style="background:rgba(255,106,0,0.12);color:var(--primary);border-color:rgba(255,106,0,0.22)">RK SPECIALS</span>
+    <h2>Everything you need,<br>delivered to your door</h2>
+    <p>Fresh produce · Prestige kitchenware · Electronics · Daily essentials</p>
+  </div>
+  <div id="scroll-reveal-card">
+    <div class="scroll-feature-inner">
+      <div class="scroll-feature-tile" onclick="filterByCategory('prestige')">
+        <div class="scroll-feature-icon" style="background:linear-gradient(145deg,#fb923c,#c2410c)">
+          <i class="fa-solid fa-kitchen-set"></i>
+        </div>
+        <strong>Prestige Store</strong>
+        <small>Cookers, pans &amp;<br>mixer grinders</small>
+        <span class="scroll-feature-badge">Up to 35% off</span>
+      </div>
+      <div class="scroll-feature-tile" onclick="filterByCategory('fruits')">
+        <div class="scroll-feature-icon" style="background:linear-gradient(145deg,#facc15,#f97316)">
+          <i class="fa-solid fa-apple-whole"></i>
+        </div>
+        <strong>Fresh Fruits</strong>
+        <small>Farm-to-home<br>daily produce</small>
+        <span class="scroll-feature-badge">From Rs.49/kg</span>
+      </div>
+      <div class="scroll-feature-tile" onclick="filterByCategory('electronics')">
+        <div class="scroll-feature-icon" style="background:linear-gradient(145deg,#60a5fa,#2563eb)">
+          <i class="fa-solid fa-mobile-screen-button"></i>
+        </div>
+        <strong>Electronics</strong>
+        <small>Phones, earbuds &amp;<br>appliances</small>
+        <span class="scroll-feature-badge">Up to 40% off</span>
+      </div>
+      <div class="scroll-feature-tile" onclick="filterByCategory('staples')">
+        <div class="scroll-feature-icon" style="background:linear-gradient(145deg,#4ade80,#16a34a)">
+          <i class="fa-solid fa-wheat-awn"></i>
+        </div>
+        <strong>Staples &amp; Grocery</strong>
+        <small>Rice, oil, dal &amp;<br>daily essentials</small>
+        <span class="scroll-feature-badge">Best prices</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="nk-section-header">
+  <h2>Shop by Category</h2>
+  <a href="#" onclick="showAllCategories()">See All &gt;</a>
+</div>
+
+<div id="nk-categories">
+  <button class="cat-btn active" onclick="filterByCategory('all')"><span class="cat-icon"><i class="fa-solid fa-store"></i></span><span>All</span></button>
+  <button class="cat-btn" onclick="filterByCategory('prestige')"><span class="cat-icon"><i class="fa-solid fa-kitchen-set"></i></span><span>Prestige</span></button>
+  <button class="cat-btn" onclick="filterByCategory('vegetables')"><span class="cat-icon"><i class="fa-solid fa-seedling"></i></span><span>Vegetables</span></button>
+  <button class="cat-btn" onclick="filterByCategory('fruits')"><span class="cat-icon"><i class="fa-solid fa-apple-whole"></i></span><span>Fruits</span></button>
+  <button class="cat-btn" onclick="filterByCategory('dairy')"><span class="cat-icon"><i class="fa-solid fa-bottle-water"></i></span><span>Dairy</span></button>
+  <button class="cat-btn" onclick="filterByCategory('staples')"><span class="cat-icon"><i class="fa-solid fa-wheat-awn"></i></span><span>Staples</span></button>
+  <button class="cat-btn" onclick="filterByCategory('snacks')"><span class="cat-icon"><i class="fa-solid fa-cookie-bite"></i></span><span>Snacks</span></button>
+  <button class="cat-btn" onclick="filterByCategory('beverages')"><span class="cat-icon"><i class="fa-solid fa-mug-saucer"></i></span><span>Beverages</span></button>
+  <button class="cat-btn" onclick="filterByCategory('electronics')"><span class="cat-icon"><i class="fa-solid fa-mobile-screen-button"></i></span><span>Electronics</span></button>
+  <button class="cat-btn" onclick="filterByCategory('personal-care')"><span class="cat-icon"><i class="fa-solid fa-hand-sparkles"></i></span><span>Personal Care</span></button>
+  <button class="cat-btn" onclick="filterByCategory('cleaning')"><span class="cat-icon"><i class="fa-solid fa-spray-can-sparkles"></i></span><span>Cleaning</span></button>
+  <button class="cat-btn" onclick="filterByCategory('baby')"><span class="cat-icon"><i class="fa-solid fa-baby"></i></span><span>Baby</span></button>
+</div>
+
+<div class="nk-deal-row">
+  <div class="deal-card" style="background:linear-gradient(135deg,#fb923c,#c2410c)" onclick="filterByCategory('prestige')">
+    <p class="deal-label">Prestige Store</p>
+    <p class="deal-val">Up to 35% OFF</p>
+    <p class="deal-sub">Cookers, pans & mixer grinders</p>
+    <span class="deal-emoji"><i class="fa-solid fa-kitchen-set"></i></span>
+  </div>
+  <div class="deal-card" style="background:linear-gradient(135deg,#ffb703,#ea580c)" onclick="filterByCategory('fruits')">
+    <p class="deal-label">Fresh Fruits</p>
+    <p class="deal-val">Rs.49/kg</p>
+    <p class="deal-sub">Alphonso Mangoes</p>
+    <span class="deal-emoji"><i class="fa-solid fa-apple-whole"></i></span>
+  </div>
+</div>
+
+<div id="nk-search-results" style="display:none">
+  <div class="nk-section-header"><h2 id="nk-results-title">Search Results</h2></div>
+  <div id="nk-results-grid" class="nk-product-grid"></div>
+</div>
+
+<div id="nk-main-content">
+  <div class="nk-section-header product-toolbar">
+    <div>
+      <span class="section-kicker">RK Collection</span>
+      <h2 id="nk-section-title">Best Sellers</h2>
+    </div>
+    <div class="toolbar-actions">
+      <button onclick="sortProducts('popular')"><i class="fa-solid fa-arrow-trend-up"></i><span>Popular</span></button>
+      <button onclick="sortProducts('price-low')"><i class="fa-solid fa-arrow-down-short-wide"></i><span>Price</span></button>
+      <button onclick="sortProducts('discount')"><i class="fa-solid fa-tag"></i><span>Deals</span></button>
+      <a href="#" onclick="filterByCategory('all')">See All &gt;</a>
+    </div>
+  </div>
+  <div id="nk-product-grid" class="nk-product-grid"></div>
+</div>
+
+<div id="nk-trust">
+  <div class="trust-item"><i class="fa-solid fa-truck"></i><span class="t-title">Free Delivery</span><span class="t-sub">Above Rs.299</span></div>
+  <div class="trust-item"><i class="fa-solid fa-rotate-left"></i><span class="t-title">Easy Returns</span><span class="t-sub">7-day policy</span></div>
+  <div class="trust-item"><i class="fa-solid fa-shield-halved"></i><span class="t-title">Secure Payment</span><span class="t-sub">100% safe</span></div>
+  <div class="trust-item"><i class="fa-solid fa-star"></i><span class="t-title">Genuine Products</span><span class="t-sub">Verified brands</span></div>
+</div>
+
+<footer id="nk-footer">
+  <div class="footer-brand">
+    <div class="footer-brand-head">
+      <img class="brand-mark footer-mark" src="assets/rk-logo.png" alt="RK Super Shoppy logo" />
+      <div>
+        <strong>RK Super Shoppy</strong>
+        <p>A Unit of RK Enterprises</p>
+      </div>
+    </div>
+    <p style="font-size:0.7rem;opacity:0.6;margin-top:4px">Delivering happiness to your doorstep</p>
+  </div>
+  <div class="footer-links">
+    <h4>Quick Links</h4>
+    <a href="#">About Us</a>
+    <a href="#">Careers</a>
+    <a href="#">Contact</a>
+    <a href="#">Support</a>
+  </div>
+  <div class="footer-links">
+    <h4>Policies</h4>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Use</a>
+    <a href="#">Returns</a>
+    <a href="#">Shipping</a>
+  </div>
+</footer>
+
+<div id="nk-cart-overlay" onclick="toggleCart()" style="display:none"></div>
+  <div id="nk-cart-panel">
+  <div class="cart-header">
+    <div>
+      <h3><i class="fa-solid fa-cart-shopping"></i> My Cart <span id="cart-item-count"></span></h3>
+      <p id="cart-header-summary">No items yet</p>
+    </div>
+    <button onclick="toggleCart()" class="cart-close">&times;</button>
+  </div>
+  <div id="nk-cart-items"></div>
+  <div class="cart-footer">
+    <div class="shipping-bar">
+      <p id="shipping-msg"></p>
+      <div class="shipping-progress"><div id="shipping-fill"></div></div>
+    </div>
+    <div class="coupon-row">
+      <input type="text" id="coupon-input" placeholder="Coupon code (e.g. WELCOME10)" />
+      <button onclick="applyCoupon()">Apply</button>
+    </div>
+    <p id="coupon-msg" style="font-size:0.75rem;margin:4px 0"></p>
+    <div class="cart-totals">
+      <div class="total-row"><span>Subtotal</span><span id="cart-subtotal"></span></div>
+      <div class="total-row discount" id="discount-row" style="display:none"><span>Discount</span><span id="cart-discount"></span></div>
+      <div class="total-row"><span>Delivery</span><span id="cart-delivery"></span></div>
+      <div class="total-row grand"><span>Total</span><span id="cart-total"></span></div>
+    </div>
+    <div class="payment-row">
+      <label for="payment-method">Payment</label>
+      <select id="payment-method">
+        <option>Cash on Delivery</option>
+        <option>UPI</option>
+        <option>Card</option>
+        <option>Net Banking</option>
+      </select>
+    </div>
+    <button class="checkout-btn" onclick="proceedCheckout()">Proceed to Checkout &gt;</button>
+  </div>
+</div>
+
+<div id="product-detail-overlay" onclick="closeProductDetails()" style="display:none"></div>
+<section id="product-detail-page" aria-modal="true" role="dialog" aria-labelledby="detail-name" style="display:none">
+  <button class="detail-close" onclick="closeProductDetails()" aria-label="Close product details">&times;</button>
+  <div id="product-detail-content"></div>
+</section>
+
+<nav id="nk-bottom-nav">
+  <a href="#" class="bnav active"><i class="fa-solid fa-house"></i><span>Home</span></a>
+  <button class="bnav" onclick="focusSearch()"><i class="fa-solid fa-search"></i><span>Search</span></button>
+  <button class="bnav" onclick="toggleCart()"><i class="fa-solid fa-cart-shopping"></i><span>Cart</span><span id="bnav-cart-count" class="cart-badge" style="display:none">0</span></button>
+  <a href="#" class="bnav" onclick="showUtility('Wishlist')"><i class="fa-regular fa-heart"></i><span>Wishlist</span></a>
+  <a href="admin.html" class="bnav"><i class="fa-solid fa-user-shield"></i><span>Admin</span></a>
+</nav>
+
+<script src="nk-script.js"></script>
+</body>
+</html>

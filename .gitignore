@@ -1,1 +1,6 @@
 node_modules
+.claude/
+frontend/.next/
+frontend/node_modules/
+frontend/tsconfig.tsbuildinfo
+frontend/next-env.d.ts

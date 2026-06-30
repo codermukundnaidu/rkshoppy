@@ -1,7 +1,7 @@
 {
-  "name": "betwa-interface-015-1",
+  "name": "nk-super-shoppy",
   "version": "1.0.0",
-  "description": "",
+  "description": "RK Super Shoppy branded quick-commerce storefront",
   "main": "script.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1", 
@@ -9,15 +9,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Kranti00/Betwa-Interface-015.git"
+    "url": ""
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/Kranti00/Betwa-Interface-015/issues"
+    "url": ""
   },
-  "homepage": "https://github.com/Kranti00/Betwa-Interface-015#readme",
+  "homepage": "",
   "dependencies": {
     "json-server": "^0.17.4"
   }
